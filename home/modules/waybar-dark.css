@@ -1,6 +1,7 @@
 * {
   font-family: "JetBrainsMono Nerd Font";
-  font-size: 12px;
+  font-size: 11px;
+  min-height: 0;
   font-weight: 500;
   box-shadow: none;
   text-shadow: none;
@@ -29,8 +30,8 @@ window#waybar {
 #pulseaudio {
   background: #0a0a0a;
   border-left: 1px solid #30363d;
-  padding: 2px 8px;
-  margin: 4px 3px;
+  padding: 0 5px;
+  margin: 1px 2px;
 }
 
 #workspaces {

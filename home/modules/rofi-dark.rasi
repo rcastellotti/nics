@@ -10,7 +10,7 @@
     background-color: @bg;
     text-color:       @fg;
     border-color:     @border;
-    font:             "JetBrainsMono Nerd Font 12";
+    font:             "JetBrainsMono Nerd Font 10";
 }
 
 window {
@@ -19,7 +19,7 @@ window {
     border-color:     @border;
     border-radius:    0;
     padding:          8px;
-    width:            640px;
+    width:            560px;
 }
 
 mainbox {
@@ -67,7 +67,7 @@ element {
     border:           1px;
     border-color:     @border;
     border-radius:    0;
-    padding:          6px 8px;
+    padding:          4px 6px;
     spacing:          8px;
 }
 

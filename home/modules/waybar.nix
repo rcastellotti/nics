@@ -14,6 +14,8 @@
       "sway/mode"
       "sway/scratchpad"
     ];
+    height = 26;
+    tray.icon-size = 14;
     modules-center = [ "clock" ];
     modules-right = [
       "tray"

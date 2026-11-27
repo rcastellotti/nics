@@ -112,7 +112,7 @@ in
       terminal = "ghostty";
       fonts = {
         names = [ "JetBrainsMono Nerd Font" ];
-        size = 8.0;
+        size = 7.0;
       };
       gaps = {
         inner = 5;

@@ -34,9 +34,11 @@
     };
     gtk3.extraConfig = {
       gtk-application-prefer-dark-theme = 1;
+      gtk-font-name = "Sans 10";
     };
     gtk4.extraConfig = {
       gtk-application-prefer-dark-theme = 1;
+      gtk-font-name = "Sans 10";
     };
   };
 
@@ -224,7 +226,7 @@
       tab_size = 2;
       ui_font_family = "JetBrainsMono Nerd Font";
       buffer_font_family = "JetBrainsMono Nerd Font";
-      ui_font_size = 12;
+      ui_font_size = 11;
       buffer_font_size = 12;
       autosave = "on_focus_change";
     };
