@@ -209,6 +209,9 @@
     ];
     userSettings = {
       format_on_save = "on";
+      preferred_line_length = 120;
+      allow_rewrap = "anywhere";
+      wrap_guides = [ 120 ];
       theme = {
         mode = "system";
         light = "GitHub Light High Contrast";
