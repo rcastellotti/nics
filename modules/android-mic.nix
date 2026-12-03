@@ -1,47 +1,37 @@
-{
-  pkgs,
-  ...
-}:
+{ pkgs, ... }:
 {
   environment.systemPackages = [
     pkgs.android-mic
     pkgs.android-tools
   ];
 
-  services.pipewire.extraConfig.pipewire."60-android-mic" = {
-    context.objects = [
+  # Load the virtual cable from the AndroidMic setup guide via PipeWire's PulseAudio server.
+  services.pipewire.pulse.enable = true;
+  # Route AndroidMic's native PipeWire playback into the virtual cable.
+  services.pipewire.extraConfig.client."60-android-mic"."stream.rules" = [
+    {
+      matches = [
+        {
+          "node.name" = ".android-mic-wrapped";
+          "media.class" = "Stream/Output/Audio";
+        }
+      ];
+      actions.update-props = {
+        "target.object" = "virtual_mic";
+        "node.dont-fallback" = true;
+      };
+    }
+  ];
+
+  services.pipewire.extraConfig.pipewire-pulse."60-android-mic" = {
+    "pulse.cmd" = [
       {
-        factory = "adapter";
-        args = {
-          "factory.name" = "support.null-audio-sink";
-          "node.name" = "AndroidMic_Sink";
-          "node.description" = "AndroidMic Sink";
-          "media.class" = "Audio/Sink";
-          "audio.position" = [
-            "FL"
-            "FR"
-          ];
-          "object.linger" = true;
-        };
+        cmd = "load-module";
+        args = "module-null-sink sink_name=virtual_mic";
       }
-    ];
-    context.modules = [
       {
-        name = "libpipewire-module-loopback";
-        args = {
-          "node.description" = "AndroidMic Microphone";
-          "node.group" = "androidmic";
-          "capture.props" = {
-            "node.target" = "AndroidMic_Sink";
-            "stream.capture.sink" = true;
-            "node.passive" = true;
-          };
-          "playback.props" = {
-            "node.name" = "AndroidMic_Microphone";
-            "media.class" = "Audio/Source";
-            "audio.position" = [ "MONO" ];
-          };
-        };
+        cmd = "load-module";
+        args = "module-remap-source master=virtual_mic.monitor source_name=virtual_mic_source";
       }
     ];
   };

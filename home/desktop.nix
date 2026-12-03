@@ -1,13 +1,18 @@
-{ pkgs, ... }:
+{
+  lib,
+  pkgs,
+  ...
+}:
 {
   imports = [
     ./core.nix
-    modules/sway.nix
+    modules/hyprland.nix
     modules/waybar.nix
   ];
 
   home.packages = with pkgs; [
     nerd-fonts.jetbrains-mono
+    nerd-fonts.iosevka
     nil
     nixd
     yt-dlp
@@ -16,11 +21,54 @@
     simplex-chat-desktop
     vlc
     caddy
-    flameshot
     obsidian
     wireguard-tools
     discord
   ];
+
+  programs.hyprlock = {
+    enable = true;
+    settings = {
+      background.color = "rgb(000000)";
+      input-field = {
+        size = "240, 48";
+        fade_on_empty = false;
+      };
+    };
+  };
+
+  xdg.configFile."wlogout/layout".text = lib.concatMapStringsSep "\n" builtins.toJSON [
+    {
+      label = "lock";
+      text = "Lock";
+      keybind = "l";
+      action = "hyprlock";
+    }
+    {
+      label = "logout";
+      text = "Log Out";
+      keybind = "e";
+      action = "uwsm stop";
+    }
+    {
+      label = "suspend";
+      text = "Suspend";
+      keybind = "u";
+      action = "systemctl suspend";
+    }
+    {
+      label = "reboot";
+      text = "Restart";
+      keybind = "r";
+      action = "systemctl reboot";
+    }
+    {
+      label = "shutdown";
+      text = "Shut Down";
+      keybind = "s";
+      action = "systemctl poweroff";
+    }
+  ] + "\n";
 
   gtk = {
     enable = true;
@@ -32,13 +80,9 @@
       name = "Adwaita";
       package = pkgs.adwaita-icon-theme;
     };
-    gtk3.extraConfig = {
-      gtk-application-prefer-dark-theme = 1;
-      gtk-font-name = "Sans 10";
-    };
-    gtk4.extraConfig = {
-      gtk-application-prefer-dark-theme = 1;
-      gtk-font-name = "Sans 10";
+    font = {
+      name = "Sans";
+      size = 10;
     };
   };
 
@@ -77,7 +121,13 @@
 
   programs.zathura.enable = true;
 
-  programs.vscodium.enable = true;
+  programs.vscodium = {
+    enable = true;
+    profiles.default.userSettings = {
+      "editor.fontFamily" = "'Iosevka Nerd Font Mono', monospace";
+      "terminal.integrated.fontFamily" = "Iosevka Nerd Font Mono";
+    };
+  };
 
   programs.thunderbird = {
     enable = true;
@@ -191,7 +241,7 @@
     enableFishIntegration = true;
     settings = {
       font-size = 10;
-      font-family = "JetBrainsMono Nerd Font";
+      font-family = "Iosevka Nerd Font Mono";
       theme = "light:3024 Day,dark:3024 Night";
       command = "${pkgs.fish}/bin/fish --login --interactive";
       "confirm-close-surface" = false;
@@ -219,7 +269,8 @@
       };
       auto_update = false;
       terminal = {
-        font_family = "JetBrainsMono Nerd Font";
+        font_family = "Iosevka Nerd Font Mono";
+        font_size = 13;
         shell.program = "fish";
         working_directory = "current_project_directory";
       };
@@ -227,10 +278,10 @@
       load_direnv = "shell_hook";
       disable_ai = false;
       tab_size = 2;
-      ui_font_family = "JetBrainsMono Nerd Font";
-      buffer_font_family = "JetBrainsMono Nerd Font";
-      ui_font_size = 11;
-      buffer_font_size = 12;
+      ui_font_family = "Iosevka Nerd Font Mono";
+      buffer_font_family = "Iosevka Nerd Font Mono";
+      ui_font_size = 13;
+      buffer_font_size = 13;
       autosave = "on_focus_change";
     };
   };
