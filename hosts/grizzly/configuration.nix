@@ -16,7 +16,6 @@
   imports = [
     ./hardware-configuration.nix
     ../../services/syncthing.nix
-    ../../modules/android-mic.nix
     ../../modules/bocs.nix
     ../../modules/desktop.nix
   ];
@@ -31,6 +30,7 @@
   };
 
   networking.hostName = "grizzly";
+  services.pipewire.pulse.enable = true;
 
   sops.secrets.cloudflare-api-token = {
     key = "CLOUDFLARE_API_TOKEN";

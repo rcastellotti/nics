@@ -18,7 +18,6 @@
     yt-dlp
     telegram-desktop
     signal-desktop
-    simplex-chat-desktop
     vlc
     caddy
     obsidian
@@ -37,38 +36,40 @@
     };
   };
 
-  xdg.configFile."wlogout/layout".text = lib.concatMapStringsSep "\n" builtins.toJSON [
-    {
-      label = "lock";
-      text = "Lock";
-      keybind = "l";
-      action = "hyprlock";
-    }
-    {
-      label = "logout";
-      text = "Log Out";
-      keybind = "e";
-      action = "uwsm stop";
-    }
-    {
-      label = "suspend";
-      text = "Suspend";
-      keybind = "u";
-      action = "systemctl suspend";
-    }
-    {
-      label = "reboot";
-      text = "Restart";
-      keybind = "r";
-      action = "systemctl reboot";
-    }
-    {
-      label = "shutdown";
-      text = "Shut Down";
-      keybind = "s";
-      action = "systemctl poweroff";
-    }
-  ] + "\n";
+  xdg.configFile."wlogout/layout".text =
+    lib.concatMapStringsSep "\n" builtins.toJSON [
+      {
+        label = "lock";
+        text = "Lock";
+        keybind = "l";
+        action = "hyprlock";
+      }
+      {
+        label = "logout";
+        text = "Log Out";
+        keybind = "e";
+        action = "uwsm stop";
+      }
+      {
+        label = "suspend";
+        text = "Suspend";
+        keybind = "u";
+        action = "systemctl suspend";
+      }
+      {
+        label = "reboot";
+        text = "Restart";
+        keybind = "r";
+        action = "systemctl reboot";
+      }
+      {
+        label = "shutdown";
+        text = "Shut Down";
+        keybind = "s";
+        action = "systemctl poweroff";
+      }
+    ]
+    + "\n";
 
   gtk = {
     enable = true;

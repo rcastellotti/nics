@@ -60,8 +60,8 @@
       };
     };
     network = {
-      "on-click" = "scratchpad-term wifi impala";
-      "on-click-right" = "scratchpad-term wifi impala";
+      "on-click" = "ghostty --gtk-single-instance=false -e impala";
+      "on-click-right" = "ghostty --gtk-single-instance=false -e impala";
       format-wifi = "  ({ipaddr})";
       "format-alt" = "  {essid} ({ipaddr})";
       "format-alt-click" = 1;
@@ -72,8 +72,8 @@
       tooltip-format-disconnected = "Disconnected";
     };
     bluetooth = {
-      "on-click" = "scratchpad-term bluetooth bluetui";
-      "on-click-right" = "scratchpad-term bluetooth bluetui";
+      "on-click" = "ghostty --gtk-single-instance=false -e bluetui";
+      "on-click-right" = "ghostty --gtk-single-instance=false -e bluetui";
       format = " {status}";
       format-disabled = "";
       format-connected = " {num_connections} connected";
