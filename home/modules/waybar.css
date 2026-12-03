@@ -1,0 +1,105 @@
+@import url("colors.css");
+
+* {
+  font-family: "JetBrainsMono Nerd Font";
+  font-size: 11px;
+  min-height: 0;
+  font-weight: 500;
+  box-shadow: none;
+  text-shadow: none;
+}
+
+window#waybar {
+  background: @bar_background;
+  color: @foreground;
+  border-bottom: 2px solid @border;
+}
+
+#workspaces,
+#mode,
+#scratchpad,
+#window,
+#cpu,
+#memory,
+#disk,
+#wireplumber,
+#temperature,
+#tray,
+#bluetooth,
+#network,
+#battery,
+#custom-power,
+#pulseaudio {
+  background: @module_background;
+  border-left: 1px solid @border;
+  padding: 0 5px;
+  margin: 1px 2px;
+}
+
+#workspaces {
+  padding: 0 4px;
+  border-color: @border;
+  color: @foreground;
+}
+
+#workspaces button {
+  background: transparent;
+  color: @foreground;
+  border: none;
+  border-radius: 0;
+  padding: 0 2px;
+  margin: 0;
+}
+
+#workspaces button.focused,
+#workspaces button.active {
+  background: @workspace_active;
+  color: @foreground;
+  border: none;
+  border-bottom: 2px solid @foreground;
+  border-radius: 0;
+}
+
+#workspaces button.urgent {
+  background: @workspace_urgent;
+  color: @foreground;
+  border-radius: 0;
+}
+
+#workspaces button:hover {
+  background: @foreground;
+  color: @bar_background;
+  border-radius: 0;
+}
+
+#mode {
+  background: @mode_background;
+  color: @mode_foreground;
+}
+
+#scratchpad {
+  color: @scratchpad_foreground;
+}
+
+#battery {
+  color: @battery_normal;
+}
+
+#battery.charging,
+#battery.plugged {
+  color: @battery_charging;
+}
+
+#battery.warning {
+  color: @battery_warning;
+}
+
+#battery.critical {
+  color: @battery_critical;
+}
+
+tooltip {
+  background: @tooltip_background;
+  color: @foreground;
+  border: 1px solid @foreground;
+}

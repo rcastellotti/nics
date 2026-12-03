@@ -2,7 +2,7 @@
 
 {
   xdg.configFile."waybar/style.css" = {
-    source = ./waybar-dark.css;
+    source = ./waybar.css;
     force = true;
   };
 
@@ -10,10 +10,10 @@
   programs.waybar.settings.main = {
     modules-left = [
       "custom/power"
-      "sway/workspaces"
-      "sway/mode"
-      "sway/scratchpad"
+      "hyprland/workspaces"
+      "hyprland/submap"
     ];
+    "hyprland/workspaces".show-special = true;
     height = 26;
     tray.icon-size = 14;
     modules-center = [ "clock" ];
@@ -30,7 +30,7 @@
     "custom/power" = {
       format = "󰐥";
       tooltip = false;
-      on-click = "exec rofi -no-show-icons -show p -modi p:'rofi-power-menu'";
+      on-click = "exec wlogout";
     };
     clock = {
       format = "{:%a %m/%d/%y %H:%M} ";
@@ -60,8 +60,8 @@
       };
     };
     network = {
-      "on-click" = "scratchpad-term wifi impala";
-      "on-click-right" = "scratchpad-term wifi impala";
+      "on-click" = "ghostty --gtk-single-instance=false -e impala";
+      "on-click-right" = "ghostty --gtk-single-instance=false -e impala";
       format-wifi = "  ({ipaddr})";
       "format-alt" = "  {essid} ({ipaddr})";
       "format-alt-click" = 1;
@@ -72,8 +72,8 @@
       tooltip-format-disconnected = "Disconnected";
     };
     bluetooth = {
-      "on-click" = "scratchpad-term bluetooth bluetui";
-      "on-click-right" = "scratchpad-term bluetooth bluetui";
+      "on-click" = "ghostty --gtk-single-instance=false -e bluetui";
+      "on-click-right" = "ghostty --gtk-single-instance=false -e bluetui";
       format = " {status}";
       format-disabled = "";
       format-connected = " {num_connections} connected";
@@ -88,11 +88,11 @@
         critical = 20;
       };
       events = {
-        on-discharging-warning = "notify-send -u normal 'Low Battery'";
-        on-discharging-critical = "notify-send -u critical 'Very Low Battery'";
-        on-charging-100 = "notify-send -u normal 'Battery Full!'";
-        on-discharging = "notify-send -u normal 'Power Switch' Discharging";
-        on-charging = "notify-send -u normal 'Power Switch' Charging'";
+        on-discharging-warning = "hyprctl notify 0 5000 0 'Low Battery'";
+        on-discharging-critical = "hyprctl notify 3 10000 0 'Very Low Battery'";
+        on-charging-100 = "hyprctl notify 5 5000 0 'Battery Full!'";
+        on-discharging = "hyprctl notify 1 5000 0 'Power Switch: Discharging'";
+        on-charging = "hyprctl notify 1 5000 0 'Power Switch: Charging'";
       };
       format = "{capacity}% {icon}";
       format-charging = "󰂄 {capacity}%";

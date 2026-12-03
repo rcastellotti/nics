@@ -16,7 +16,6 @@
   imports = [
     ./hardware-configuration.nix
     ../../services/syncthing.nix
-    ../../modules/android-mic.nix
     ../../modules/bocs.nix
     ../../modules/desktop.nix
   ];
@@ -31,6 +30,7 @@
   };
 
   networking.hostName = "grizzly";
+  services.pipewire.pulse.enable = true;
 
   sops.secrets.cloudflare-api-token = {
     key = "CLOUDFLARE_API_TOKEN";
@@ -44,7 +44,7 @@
       plugins = [
         "github.com/caddy-dns/cloudflare@v0.2.4"
       ];
-      hash = "sha256-tubXIDCJnO2mvdnPlZclwDhNGaeeYLSt7lnni3+pXDo=";
+      hash = "sha256-rpvV/CHi6aqTqJbMtoSDuOUIENkhOdXwbOiXtOkJEmw=";
     };
     virtualHosts."https://local.rcastellotti.dev".extraConfig = ''
       reverse_proxy localhost:9172

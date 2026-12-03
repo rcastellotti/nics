@@ -2,10 +2,14 @@
   pkgs,
   lib,
   config,
+  self,
   ...
 }:
 
 {
+  home-manager.extraSpecialArgs.hyprscreenshot =
+    self.inputs.hyprscreenshot.packages.${pkgs.stdenv.hostPlatform.system}.default;
+
   boot = {
     kernelPackages = pkgs.linuxPackages_latest;
     loader = {
@@ -45,6 +49,7 @@
   };
 
   security.rtkit.enable = true;
+  security.pam.services.hyprlock = { };
 
   time.timeZone = "Europe/Rome";
   i18n.defaultLocale = "en_US.UTF-8";
@@ -83,27 +88,31 @@
 
   programs.nix-index-database.comma.enable = true;
 
-  programs.sway = {
+  programs.hyprland = {
     enable = true;
-    extraPackages = with pkgs; [
-      bluetui
-      rofi-power-menu
-      rofi
-      nerd-fonts.jetbrains-mono
-      swaylock
-      iwd
-      impala
-      brightnessctl
-      pwvucontrol
-      libnotify
-      wdisplays
-      wl-clipboard
-      mako
-      nautilus
-      piper
-      pi-coding-agent
-    ];
+    withUWSM = true;
   };
+
+  programs.bash.loginShellInit = ''
+    if [[ $- == *i* && $USER == rc ]] && uwsm check may-start -q; then
+      exec uwsm start -e -D Hyprland hyprland.desktop
+    fi
+  '';
+
+  environment.systemPackages = with pkgs; [
+    bluetui
+    wlogout
+    iwd
+    impala
+    brightnessctl
+    pwvucontrol
+    libnotify
+    wdisplays
+    wl-clipboard
+    nautilus
+    piper
+    pi-coding-agent
+  ];
 
   xdg.mime.defaultApplications = {
     "x-scheme-handler/http" = "firefox.desktop";
@@ -115,7 +124,11 @@
     enable = true;
     extraPortals = [ pkgs.xdg-desktop-portal-gtk ];
     config.common.default = lib.mkDefault [ "gtk" ];
-    config.sway.default = lib.mkDefault [ "gtk" ];
+    config.hyprland = {
+      default = [ "gtk" ];
+      "org.freedesktop.impl.portal.ScreenCast" = [ "hyprland" ];
+      "org.freedesktop.impl.portal.Screenshot" = [ "hyprland" ];
+    };
   };
 
 }
