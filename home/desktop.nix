@@ -165,7 +165,7 @@
               params = [
                 {
                   name = "channel";
-                  value = "unstable";
+                  value = "26.11";
                 }
                 {
                   name = "type";
