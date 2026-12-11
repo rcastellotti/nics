@@ -16,7 +16,6 @@
     ./services/headscale.nix
     ./services/openssh.nix
     ./services/tailscale.nix
-    ./services/tma.nix
     ../../services/syncthing.nix
     ../../modules/bocs.nix
     ../../modules/ssh-keys.nix

@@ -32,9 +32,6 @@ in
       root * /var/www/f
       file_server browse
     '';
-    virtualHosts."tma.rcastellotti.dev".extraConfig = ''
-      reverse_proxy 127.0.0.1:${toString config.services.tma.port}
-    '';
     virtualHosts."vpn.rcastellotti.dev".extraConfig = ''
       reverse_proxy 127.0.0.1:${toString config.services.headscale.port}
     '';

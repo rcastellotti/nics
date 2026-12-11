@@ -47,7 +47,7 @@ accept from the server (VAL can be fetched from systemd logs):
 3. `nix-shell -p ssh-to-age --run 'ssh-to-age -private-key -i ~/temp-new-key > ~/.config/sops/age/keys.txt'`
 4. temp copy the public key to ~/temp-new-key.pub
 5. `nix shell nixpkgs#ssh-to-age -c ssh-to-age < ~/temp-new-key.pub` (outputs pub age key)
-6. `sops --add-age "$POLAR_AGE_RECIPIENT" --rotate --in-place secrets/secrets.yaml` (use key from above)
+6. `sops --add-age "$NEW_AGE_RECIPIENT" --rotate --in-place secrets/secrets.yaml` (use key from above)
 
 ## wireguard
 

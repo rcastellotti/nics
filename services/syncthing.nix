@@ -10,10 +10,6 @@ let
       id = "4W6B5RZ-YB6T3UR-BU56QNK-2YV6SLC-7UFBEUN-B3KR2LV-D22GXXI-E4EOKQW";
       addresses = [ "tcp://kodiak:22000" ];
     };
-    polar = {
-      id = "3VBQ7L4-B7E7YHH-UJPEYZS-C5ZYC42-KYLQTRH-CTW4I5P-YNQRHZF-YGJ55A3";
-      addresses = [ "tcp://polar:22000" ];
-    };
   };
   st = config.services.syncthing;
 in
@@ -50,7 +46,6 @@ in
         devices = [
           "grizzly"
           "kodiak"
-          "polar"
         ];
       };
       options = {

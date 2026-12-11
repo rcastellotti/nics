@@ -27,11 +27,6 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
-    tma = {
-      url = "git+https://g.rcastellotti.dev/rc/tma?ref=main";
-      inputs.nixpkgs.follows = "nixpkgs";
-    };
-
     nix-index-database = {
       url = "github:nix-community/nix-index-database";
       inputs.nixpkgs.follows = "nixpkgs";
@@ -47,7 +42,6 @@
       sops-nix,
       disko,
       dela,
-      tma,
       nix-index-database,
       ...
     }:
@@ -88,26 +82,10 @@
           ];
         };
 
-        polar = nixpkgs.lib.nixosSystem {
-          inherit system;
-          specialArgs = {
-            inherit self;
-          };
-          modules = [
-            {
-              nixpkgs.config.allowUnfree = true;
-            }
-            ./hosts/polar/configuration.nix
-            sops-nix.nixosModules.sops
-            home-manager.nixosModules.home-manager
-            nix-index-database.nixosModules.default
-          ];
-        };
-
         kodiak = nixpkgs.lib.nixosSystem {
           inherit system;
           specialArgs = {
-            inherit self dela tma;
+            inherit self dela;
           };
           modules = [
             {
@@ -117,7 +95,6 @@
             sops-nix.nixosModules.sops
             disko.nixosModules.disko
             dela.nixosModules.default
-            tma.nixosModules.default
             home-manager.nixosModules.home-manager
           ];
         };

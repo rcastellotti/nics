@@ -67,15 +67,6 @@ resource "cloudflare_record" "discord" {
   proxied = true
 }
 
-resource "cloudflare_record" "atproto" {
-  zone_id = data.cloudflare_zone.main.id
-  name    = "_atproto"
-  type    = "TXT"
-  content = "did=did:plc:mp7okkj6lnrok43dmlyterfq"
-  ttl     = 1
-  proxied = false
-}
-
 resource "cloudflare_ruleset" "discord_redirect" {
   zone_id = data.cloudflare_zone.main.id
   name    = "Discord redirect"
@@ -209,12 +200,12 @@ output "storage_box_id" {
 }
 
 output "storage_box_server" {
-  description = "Storage Box FQDN, used in the SSHFS mount on kodiak/polar/grizzly"
+  description = "Storage Box FQDN, used in the SSHFS mount on kodiak/grizzly"
   value       = hcloud_storage_box.bocs.server
 }
 
 output "storage_box_username" {
-  description = "Storage Box primary username, used in the SSHFS mount on kodiak/polar/grizzly"
+  description = "Storage Box primary username, used in the SSHFS mount on kodiak/grizzly"
   value       = hcloud_storage_box.bocs.username
 }
 
