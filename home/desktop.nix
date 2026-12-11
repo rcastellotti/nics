@@ -93,20 +93,6 @@
     primary = true;
     realName = "Roberto Castellotti";
     address = "me@rcastellotti.dev";
-    userName = "r.castellotti@icloud.com";
-    imap = {
-      host = "imap.mail.me.com";
-      port = 993;
-      tls = {
-        enable = true;
-        useStartTls = false;
-      };
-    };
-    smtp = {
-      host = "smtp.mail.me.com";
-      port = 587;
-      tls.useStartTls = true;
-    };
     thunderbird.enable = true;
   };
 
@@ -165,7 +151,7 @@
               params = [
                 {
                   name = "channel";
-                  value = "unstable";
+                  value = "26.11";
                 }
                 {
                   name = "type";
