@@ -108,11 +108,21 @@
 
   programs.zathura.enable = true;
 
-  programs.vscodium = {
+  programs.vscode = {
     enable = true;
-    profiles.default.userSettings = {
-      "editor.fontFamily" = "'Iosevka Nerd Font Mono', monospace";
-      "terminal.integrated.fontFamily" = "Iosevka Nerd Font Mono";
+    package = pkgs.vscode;
+    profiles.default = {
+      extensions = [ pkgs.vscode-extensions.ms-vscode-remote.remote-ssh ];
+      userSettings = {
+        "chat.disableAIFeatures" = true;
+        "editor.fontFamily" = "'Iosevka Nerd Font Mono', monospace";
+        "editor.fontSize" = 13;
+        "terminal.integrated.defaultProfile.linux" = "fish";
+        "terminal.integrated.fontFamily" = "Iosevka Nerd Font Mono";
+        "terminal.integrated.fontSize" = 13;
+        "terminal.integrated.profiles.linux".fish.path = lib.getExe pkgs.fish;
+        "workbench.startupEditor" = "none";
+      };
     };
   };
 
