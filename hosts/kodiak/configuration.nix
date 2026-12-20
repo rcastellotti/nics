@@ -10,7 +10,6 @@
     ./hardware-configuration.nix
     ./disko-config.nix
     ./services/caddy.nix
-    ./services/fail2ban.nix
     ./services/forgejo.nix
     ./services/headscale.nix
     ./services/tailscale.nix

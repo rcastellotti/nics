@@ -10,14 +10,13 @@ sudo nixos-rebuild switch --flake .#grizzly
 # `kodiak`
 
 ```sh
-sops exec-env secrets/secrets.yaml 'terraform apply'
+ssh -t kodiak sudo nixos-rebuild switch --flake github:rcastellotti/nics#kodiak
 ```
 
 ### add ssh-key (run on machine with key in secrets/secrets.yaml)
 
-1. generate an ssh key with bitwarden
-2. temp copy the private key to ~/temp-new-key
-3. `nix-shell -p ssh-to-age --run 'ssh-to-age -private-key -i ~/temp-new-key >> ~/.config/sops/age/keys.txt'`
-4. temp copy the public key to ~/temp-new-key.pub
-5. `nix shell nixpkgs#ssh-to-age -c ssh-to-age < ~/temp-new-key.pub` (outputs pub age key)
-6. `sops --add-age "$NEW_AGE_RECIPIENT" --rotate --in-place secrets/secrets.yaml` (use key from above)
+```sh
+ssh-keygen -t /tmp/temp # save in KeepassXC
+nix-shell -p ssh-to-age --run 'ssh-to-age -private-key -i ~/tmp/temp >> ~/.config/sops/age/keys.txt'
+sops --add-age "$(nix shell nixpkgs#ssh-to-age -c ssh-to-age < /tmp/temp.pub)" --rotate --in-place secrets/secrets.yaml
+```
