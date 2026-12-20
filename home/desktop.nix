@@ -126,7 +126,6 @@ in
       vlc
       caddy
       obsidian
-      wireguard-tools
       discord
       mpc
       hyprlauncher
