@@ -349,7 +349,7 @@ in
       package = pkgs.adwaita-icon-theme;
     };
     font = {
-      name = "Iosevka Nerd Font Mono";
+      name = "DejaVu Sans";
       size = 10;
     };
   };
