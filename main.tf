@@ -159,7 +159,7 @@ resource "hcloud_server" "kodiak" {
     ipv6_enabled = true
   }
   lifecycle {
-    ignore_changes = [ssh_keys]
+    ignore_changes = [ssh_keys, image]
   }
 }
 
