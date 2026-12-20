@@ -127,7 +127,6 @@ in
       caddy
       obsidian
       discord
-      mpc
       hyprlauncher
     ])
     ++ [
@@ -135,19 +134,6 @@ in
       apply-theme
       toggle-theme
     ];
-
-  services.mpd = {
-    enable = true;
-    musicDirectory = "/home/rc/muma";
-    extraConfig = ''
-      audio_output {
-        type "pulse"
-        name "PipeWire"
-      }
-    '';
-  };
-
-  programs.rmpc.enable = true;
 
   programs.hyprlock = {
     enable = true;
