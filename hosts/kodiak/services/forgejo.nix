@@ -26,10 +26,16 @@
         HTTP_PORT = 9073;
         PROTOCOL = "http";
         HTTP_ADDR = "127.0.0.1";
-        SSH_PORT = lib.head config.services.openssh.ports;
+        START_SSH_SERVER = true;
+        SSH_LISTEN_HOST = "0.0.0.0";
+        SSH_LISTEN_PORT = 2222;
+        SSH_DOMAIN = "kodiak.t.rcastellotti.dev";
+        SSH_PORT = 2222;
       };
       repository.ENABLE_PUSH_CREATE_USER = true;
       service.DISABLE_REGISTRATION = true;
     };
   };
+
+  networking.firewall.interfaces."tailscale0".allowedTCPPorts = [ 2222 ];
 }

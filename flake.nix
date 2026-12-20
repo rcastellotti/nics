@@ -54,7 +54,6 @@
           terraform
           terraform-ls
           hugo
-          nixos-anywhere
         ];
       };
 

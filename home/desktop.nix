@@ -61,10 +61,12 @@ let
       waybar_colors=${./waybar-dark.css}
       mako_config=${./mako-dark}
       toolkit_theme=toolkit-dark.conf
+      ${pkgs.glib}/bin/gsettings set org.gnome.desktop.interface gtk-theme 'Adwaita-dark'
     else
       waybar_colors=${./waybar-light.css}
       mako_config=${./mako-light}
       toolkit_theme=toolkit-light.conf
+      ${pkgs.glib}/bin/gsettings set org.gnome.desktop.interface gtk-theme 'Adwaita'
     fi
 
     config_dir="''${XDG_CONFIG_HOME:-$HOME/.config}"
@@ -88,10 +90,8 @@ let
 
     if [ "$current" = "'prefer-dark'" ]; then
       ${pkgs.glib}/bin/gsettings set "$interface" color-scheme 'default'
-      ${pkgs.glib}/bin/gsettings set "$interface" gtk-theme 'Adwaita'
     else
       ${pkgs.glib}/bin/gsettings set "$interface" color-scheme 'prefer-dark'
-      ${pkgs.glib}/bin/gsettings set "$interface" gtk-theme 'Adwaita-dark'
     fi
 
     ${apply-theme}/bin/apply-theme
@@ -122,6 +122,7 @@ in
       yt-dlp
       telegram-desktop
       signal-desktop
+      gnome-themes-extra
       vlc
       caddy
       obsidian
@@ -343,10 +344,6 @@ in
 
   gtk = {
     enable = true;
-    theme = {
-      name = "Adwaita";
-      package = pkgs.gnome-themes-extra;
-    };
     iconTheme = {
       name = "Adwaita";
       package = pkgs.adwaita-icon-theme;
@@ -478,6 +475,12 @@ in
       DisplayBookmarksToolbar = "never";
       Preferences = {
         "dom.security.credentialmanagement.identity.enabled" = false;
+        "font.name.monospace.x-western" = "DejaVu Sans Mono";
+        "font.name.monospace.x-unicode" = "DejaVu Sans Mono";
+        "font.name.sans-serif.x-western" = "DejaVu Sans";
+        "font.name.sans-serif.x-unicode" = "DejaVu Sans";
+        "font.name.serif.x-western" = "DejaVu Serif";
+        "font.name.serif.x-unicode" = "DejaVu Serif";
       };
       FirefoxHome = {
         TopSites = false;

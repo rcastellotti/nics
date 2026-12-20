@@ -13,10 +13,8 @@
     ./services/fail2ban.nix
     ./services/forgejo.nix
     ./services/headscale.nix
-    ./services/openssh.nix
     ./services/tailscale.nix
     ../../modules/bocs.nix
-    ../../modules/ssh-keys.nix
   ];
   nixpkgs.hostPlatform = lib.mkDefault "x86_64-linux";
 
@@ -46,7 +44,6 @@
   networking.firewall.enable = true;
   networking.enableIPv6 = true;
   networking.firewall.allowedTCPPorts = [
-    22
     80
     443
   ];

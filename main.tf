@@ -38,9 +38,8 @@ data "sops_file" "secrets" {
 
 locals {
   ports = {
-    "22"    = { proto = "tcp", desc = "SSH" }
-    "80"    = { proto = "tcp", desc = "HTTP (caddy)" }
-    "443"   = { proto = "tcp", desc = "HTTPS (caddy)" }
+    "80"  = { proto = "tcp", desc = "HTTP (caddy)" }
+    "443" = { proto = "tcp", desc = "HTTPS (caddy)" }
   }
 }
 
@@ -221,14 +220,4 @@ output "server_ipv4" {
 output "server_ipv6" {
   description = "IPv6 address"
   value       = hcloud_server.kodiak.ipv6_address
-}
-
-module "deploy" {
-  source                 = "github.com/nix-community/nixos-anywhere//terraform/all-in-one"
-  nixos_system_attr      = ".#nixosConfigurations.kodiak.config.system.build.toplevel"
-  nixos_partitioner_attr = ".#nixosConfigurations.kodiak.config.system.build.diskoScript"
-  target_host            = hcloud_server.kodiak.ipv4_address
-  instance_id            = hcloud_server.kodiak.id
-  install_ssh_key        = data.sops_file.secrets.data["kodiak-deploy-ssh-key"]
-  deployment_ssh_key     = file("/tmp/grizzly-ssh-key")
 }
