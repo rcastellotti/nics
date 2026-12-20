@@ -1,11 +1,9 @@
 {
   config,
   pkgs,
-  dela,
   ...
 }:
 let
-  delaPackage = dela.packages.${pkgs.stdenv.hostPlatform.system}.default;
   website = pkgs.callPackage ../../../services/rcastellotti-dev/package.nix { };
 in
 {
@@ -34,17 +32,6 @@ in
     '';
     virtualHosts."vpn.rcastellotti.dev".extraConfig = ''
       reverse_proxy 127.0.0.1:${toString config.services.headscale.port}
-    '';
-    virtualHosts."dela.rcastellotti.dev".extraConfig = ''
-      @api path /api/* /openapi*
-      handle @api {
-        reverse_proxy localhost:${toString config.services.dela.port}
-      }
-      handle {
-        root * ${delaPackage}/www
-        try_files {path} /index.html
-        file_server
-      }
     '';
   };
 }

@@ -22,11 +22,6 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
-    dela = {
-      url = "git+https://g.rcastellotti.dev/rc/dela?ref=main";
-      inputs.nixpkgs.follows = "nixpkgs";
-    };
-
     nix-index-database = {
       url = "github:nix-community/nix-index-database";
       inputs.nixpkgs.follows = "nixpkgs";
@@ -41,7 +36,6 @@
       home-manager,
       sops-nix,
       disko,
-      dela,
       nix-index-database,
       ...
     }:
@@ -85,7 +79,7 @@
         kodiak = nixpkgs.lib.nixosSystem {
           inherit system;
           specialArgs = {
-            inherit self dela;
+            inherit self;
           };
           modules = [
             {
@@ -94,7 +88,6 @@
             ./hosts/kodiak/configuration.nix
             sops-nix.nixosModules.sops
             disko.nixosModules.disko
-            dela.nixosModules.default
             home-manager.nixosModules.home-manager
           ];
         };

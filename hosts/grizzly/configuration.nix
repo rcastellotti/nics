@@ -16,7 +16,6 @@
 
   imports = [
     ./hardware-configuration.nix
-    ../../services/syncthing.nix
     ../../modules/bocs.nix
   ];
 

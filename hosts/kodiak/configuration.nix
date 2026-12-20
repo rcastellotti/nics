@@ -10,13 +10,11 @@
     ./hardware-configuration.nix
     ./disko-config.nix
     ./services/caddy.nix
-    ./services/dela.nix
     ./services/fail2ban.nix
     ./services/forgejo.nix
     ./services/headscale.nix
     ./services/openssh.nix
     ./services/tailscale.nix
-    ../../services/syncthing.nix
     ../../modules/bocs.nix
     ../../modules/ssh-keys.nix
   ];
