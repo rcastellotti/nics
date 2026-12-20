@@ -19,10 +19,7 @@ hl.config({
         blur = { enabled = false },
         shadow = { enabled = false },
     },
-    input = {
-        natural_scroll = true,
-        touchpad = { natural_scroll = true, tap_to_click = true },
-    },
+    input = { natural_scroll = true},
     misc = { disable_hyprland_logo = true, disable_splash_rendering = true },
 })
 
@@ -56,21 +53,14 @@ hl.bind("SUPER + Q", hl.dsp.window.close())
 hl.bind("SUPER + V", hl.dsp.window.fullscreen())
 hl.bind("SUPER + J", hl.dsp.layout("togglesplit"))
 hl.bind("SUPER + SHIFT + SPACE", hl.dsp.window.float({ action = "toggle" }))
-hl.bind("SUPER + ALT + LEFT", hl.dsp.focus({ workspace = "e-1" }))
-hl.bind("SUPER + ALT + RIGHT", hl.dsp.focus({ workspace = "e+1" }))
 hl.bind("SUPER + mouse:272", hl.dsp.window.drag(), { mouse = true })
 hl.bind("SUPER + mouse:273", hl.dsp.window.resize(), { mouse = true })
 
-for key, direction in pairs({
-    h = "left", Left = "left",
-    Down = "down",
-    k = "up", Up = "up",
-    l = "right", Right = "right",
-}) do
-    hl.bind("SUPER + " .. key, hl.dsp.focus({ direction = direction }))
-    hl.bind("SUPER + SHIFT + " .. key, hl.dsp.window.move({ direction = direction }))
+for _, direction in ipairs({ "Left", "Down", "Up", "Right" }) do
+    local dir = direction:lower()
+    hl.bind("SUPER + " .. direction, hl.dsp.focus({ direction = dir }))
+    hl.bind("SUPER + SHIFT + " .. direction, hl.dsp.window.move({ direction = dir }))
 end
-hl.bind("SUPER + SHIFT + J", hl.dsp.window.move({ direction = "down" }))
 
 for workspace = 1, 10 do
     local key = workspace % 10

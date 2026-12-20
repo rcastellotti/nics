@@ -6,9 +6,4 @@
 @define-color workspace_urgent #dddddd;
 @define-color mode_background #eef0ff;
 @define-color mode_foreground #6a00d0;
-@define-color scratchpad_foreground #c46a00;
-@define-color battery_normal #1e8e3e;
-@define-color battery_charging #1a73e8;
-@define-color battery_warning #b26a00;
-@define-color battery_critical #c5221f;
 @define-color tooltip_background #ffffff;

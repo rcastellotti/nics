@@ -43,7 +43,7 @@ let
       bright_text = rgb(${text})
       accent = rgb(${text})
       accent_secondary = rgb(${border})
-      font_family = JetBrainsMono Nerd Font
+      font_family = Iosevka Nerd Font Mono
       font_size = 10
       icon_theme = Adwaita
       rounding_large = 0
@@ -116,7 +116,6 @@ in
 
   home.packages =
     (with pkgs; [
-      nerd-fonts.jetbrains-mono
       nerd-fonts.iosevka
       nil
       nixd
@@ -252,7 +251,6 @@ in
       "wireplumber"
       "bluetooth"
       "network"
-      "battery"
     ];
     "custom/power" = {
       format = "󰐥";
@@ -308,36 +306,6 @@ in
       tooltip-format-connected = "{controller_alias}\t({controller_address})\nConnected: {num_connections}\n\n{device_enumerate}";
       tooltip-format-enumerate-connected = "{device_alias}\t{device_address}";
     };
-    battery = {
-      interval = 60;
-      states = {
-        warning = 90;
-        critical = 20;
-      };
-      events = {
-        on-discharging-warning = "hyprctl notify 0 5000 0 'Low Battery'";
-        on-discharging-critical = "hyprctl notify 3 10000 0 'Very Low Battery'";
-        on-charging-100 = "hyprctl notify 5 5000 0 'Battery Full!'";
-        on-discharging = "hyprctl notify 1 5000 0 'Power Switch: Discharging'";
-        on-charging = "hyprctl notify 1 5000 0 'Power Switch: Charging'";
-      };
-      format = "{capacity}% {icon}";
-      format-charging = "󰂄 {capacity}%";
-      format-plugged = "󰚥 {capacity}%";
-      format-full = "󰁹 {capacity}%";
-      format-icons = [
-        ""
-        ""
-        ""
-        ""
-        ""
-      ];
-      tooltip-format-charging = "{capacity}% Charging ({time})";
-      tooltip-format-discharging = "{capacity}% Discharging ({time})";
-      tooltip-format-plugged = "{capacity}% Plugged in";
-      tooltip-format-full = "{capacity}% Full";
-      max-length = 25;
-    };
     wireplumber = {
       format = "{volume}% {icon}";
       format-bluetooth = "{volume}% {icon}";
@@ -384,7 +352,7 @@ in
       package = pkgs.adwaita-icon-theme;
     };
     font = {
-      name = "Sans";
+      name = "Iosevka Nerd Font Mono";
       size = 10;
     };
   };
@@ -401,7 +369,7 @@ in
   fonts.fontconfig = {
     enable = true;
     defaultFonts = {
-      monospace = [ "JetBrainsMono Nerd Font" ];
+      monospace = [ "Iosevka Nerd Font Mono" ];
       sansSerif = [ "DejaVu Sans" ];
       serif = [ "DejaVu Serif" ];
       emoji = [ "Noto Color Emoji" ];
