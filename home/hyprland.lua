@@ -31,15 +31,6 @@ hl.on("hyprland.start", function()
     hl.exec_cmd('apply-theme; systemctl --user start hyprlauncher.service; exec uwsm app -- waybar')
 end)
 
-for _, name in ipairs({ "wifi", "bluetooth" }) do
-    hl.window_rule({
-        match = { initial_class = "com[.]example[.]scratch-" .. name },
-        float = true,
-        center = true,
-        workspace = "special:" .. name .. " silent",
-    })
-end
-
 local function run(key, command, options)
     hl.bind(key, hl.dsp.exec_cmd(command), options or {})
 end
@@ -58,6 +49,10 @@ run("PRINT", "hyprscreenshot --notify")
 run("XF86AudioRaiseVolume", "wpctl set-volume @DEFAULT_AUDIO_SINK@ 5%+", { repeating = true })
 run("XF86AudioLowerVolume", "wpctl set-volume @DEFAULT_AUDIO_SINK@ 5%-", { repeating = true })
 run("XF86AudioMute", "wpctl set-mute @DEFAULT_AUDIO_SINK@ toggle")
+run("XF86AudioPlay", "mpc toggle")
+run("XF86AudioNext", "mpc next")
+run("XF86AudioPrev", "mpc prev")
+run("XF86AudioStop", "mpc stop")
 run("XF86MonBrightnessUp", "brightnessctl set 5%+", { repeating = true })
 run("XF86MonBrightnessDown", "brightnessctl set 5%-", { repeating = true })
 

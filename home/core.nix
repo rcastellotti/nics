@@ -21,11 +21,12 @@
     sqlite
     rlwrap
     file
+
   ];
 
   programs.home-manager.enable = true;
 
-  programs.vim = {
+  programs.neovim = {
     enable = true;
     defaultEditor = true;
   };
@@ -51,5 +52,5 @@
     };
   };
 
-  programs.zellij.enable = true;
+  programs.tmux.enable = true;
 }
