@@ -31,6 +31,7 @@
         SSH_LISTEN_PORT = 2222;
         SSH_DOMAIN = "kodiak.t.rcastellotti.dev";
         SSH_PORT = 2222;
+        LANDING_PAGE = "explore";
       };
       repository.ENABLE_PUSH_CREATE_USER = true;
       service.DISABLE_REGISTRATION = true;
