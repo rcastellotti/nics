@@ -74,6 +74,14 @@
   security.rtkit.enable = true;
   security.pam.services.hyprlock = { };
 
+  fonts.fontconfig = {
+    hinting.enable = true;
+    subpixel = {
+      rgba = "rgb";
+      lcdfilter = "light";
+    };
+  };
+
   time.timeZone = "Europe/Rome";
   i18n.defaultLocale = "en_US.UTF-8";
   i18n.extraLocaleSettings = {
